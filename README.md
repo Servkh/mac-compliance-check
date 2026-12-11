@@ -39,7 +39,7 @@ Result logged to compliance_log.csv
 
 ## How I built it, step by step
 
-I built this in Terminal one piece at a time, with Claude guiding me through each step, testing as I went.
+I built this in Terminal one piece at a time, with Claude guiding me through each step, testing as I went. The full guide I followed is in [BUILD_GUIDE.md](BUILD_GUIDE.md).
 
 **1. Created the script file.** Made a `scripts` folder, opened a new file with `nano mac_check.sh`, and started with:
 
