@@ -92,13 +92,6 @@ The first log line came out with a blank failure count. I had run the log comman
 
 **7. Tested pass and fail cases on a real machine.** Ran the script and confirmed the output and the log matched what I saw by hand. Turning the firewall on and running it again changes the firewall check to PASS and logs a new line with one failure, so the log shows the issue being found and then fixed.
 
-## How it was built and tested
-
-I wrote this with Claude as a helper and tested every check on a real Mac, including both pass and fail cases. Testing caught real bugs:
-
-- **False pass on the firewall check.** An early version searched the output for the word "enabled", which also matches "dis**abled**", so a disabled firewall would have passed. The check now matches the exact state value (`State = 1` or `State = 2`).
-- **Blank failure count in the log.** The log line had been run outside the script, where the `FAILS` variable does not exist. It now runs inside the script, and `set -u` makes Bash stop on any unset variable instead of silently writing a blank.
-
 ## In production
 
 On a managed fleet, checks like these would run through the MDM, for example as Jamf extension attributes or a scheduled policy, so compliance is visible across every device and the results can feed audit evidence (for example, SOC 2).
