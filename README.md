@@ -18,17 +18,10 @@ date,hostname,user,failures
 2026-12-10 19:58,Servs-Mac-Studio.local,servkh,2
 ```
 
-## Two versions
-
-| File | What it is |
-|---|---|
-| `mac_check.sh` | The version I built step by step and tested on my Mac. Four checks, a failure count, and a log line. |
-| `mac_compliance_check.sh` | An extended version. Adds the serial number and macOS version to the report, checks that macOS meets a minimum version, uses a reusable `report` function, and writes a CSV header the first time it runs. |
-
 ## Run it
 
 ```bash
-bash mac_check.sh                # or: bash mac_compliance_check.sh
+bash mac_check.sh
 cat compliance_log.csv
 ```
 
